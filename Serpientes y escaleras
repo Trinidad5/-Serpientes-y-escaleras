@@ -1,0 +1,232 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class Serp {
+
+ 
+    static int[] tablero = new int[101];
+
+    public static void main(String[] args) {
+    	
+    	
+    	
+    	
+
+        Scanner scanner = new Scanner(System.in);
+
+     
+        
+        
+        
+        
+        tablero[4]  = 14;
+        tablero[9]  = 31;
+        tablero[20] = 38;
+        tablero[28] = 84;
+        tablero[40] = 59;
+        tablero[51] = 67;
+        tablero[63] = 81;
+        tablero[71] = 91;
+
+    
+        
+        
+        
+        tablero[17] = 7;
+        tablero[54] = 34;
+        tablero[62] = 19;
+        tablero[64] = 60;
+        tablero[87] = 24;
+        tablero[93] = 73;
+        tablero[95] = 75;
+        tablero[99] = 78;
+
+
+        
+        
+        System.out.println("   SERPIENTES Y ESCALERAS ");
+        System.out.print("Cuantos jugadores van a jugar? (2-4): ");
+        int numJugadores = scanner.nextInt();
+
+
+        
+        
+        
+        if (numJugadores < 2 || numJugadores > 4) {
+        	
+        	
+        	
+        	
+        	
+        	
+            System.out.println("Error. se jugara con 2 jugadores.");
+            numJugadores = 2;
+        }
+
+   
+        String[] nombres = new String[numJugadores];
+        
+        int[] posiciones = new int[numJugadores];
+
+        
+        
+        
+        
+        
+        
+        
+
+        for (int i = 0; i < numJugadores; i++) {
+        	
+            System.out.print("Nombre del jugador " + (i + 1) + ": ");
+            
+            nombres[i] = scanner.next();
+            posiciones[i] = 0; 
+            
+            
+            
+            
+        }
+
+        
+        
+  
+        int turno = 0;
+        boolean hayGanador = false;
+
+        
+        
+        
+        while (!hayGanador) {
+
+   
+            int jugadorActual = turno % numJugadores;
+            
+            
+            
+            System.out.println(" Turno de  " + nombres[jugadorActual] + "    ");
+            System.out.println("Posicion: " + posiciones[jugadorActual]);
+            System.out.print("Presiona --Enter-- para lanzar el dado.");
+            scanner.nextLine();
+            if (turno == 0) scanner.nextLine(); 
+
+     
+            
+            
+            int dado = lanzarDado();
+            System.out.println(nombres[jugadorActual] + " saco: " + dado);
+            
+            
+
+            int nuevaPosicion = posiciones[jugadorActual] + dado;
+
+
+            
+            
+            
+            
+            if (nuevaPosicion > 100) {
+                System.out.println("¡Te pasaste! Necesitas sacar exactamente " + (100 - posiciones[jugadorActual]) + " para ganar.");
+            } else {
+            	
+            	
+                posiciones[jugadorActual] = nuevaPosicion;
+                System.out.println("Se movio a la casilla: " + posiciones[jugadorActual]);
+                
+                
+
+                if (tablero[posiciones[jugadorActual]] != 0) {
+                    int destino = tablero[posiciones[jugadorActual]];
+                    if (destino > posiciones[jugadorActual]) {
+                    	
+                    	
+                    	
+                    	
+                        System.out.println("ESCALERA Sube de " + posiciones[jugadorActual] + " a " + destino);
+                        
+                        
+                    } else {
+                    	
+                    	
+                        System.out.println("SERPIENTE Baja de " + posiciones[jugadorActual] + " a " + destino);
+                        
+                        
+                        
+                        
+                        
+                    }
+                    posiciones[jugadorActual] = destino;
+                }
+
+         
+                
+                
+                
+                if (posiciones[jugadorActual] == 100) {
+                	
+                	
+                    System.out.println("" + nombres[jugadorActual] + " Gano");
+                    hayGanador = true;
+                }
+                
+                
+                
+                
+                
+                
+                
+            }
+
+        
+            System.out.println("Posiciones");
+            
+            
+            for (int i = 0; i < numJugadores; i++) {
+            	
+            	
+            	
+                System.out.println(nombres[i] + ": casilla " + posiciones[i]);
+            }
+
+            turno++;
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        }
+        
+        
+
+        System.out.println("End");
+        scanner.close();
+    }
+
+    public static int lanzarDado() {
+        Random random = new Random();
+        return random.nextInt(6) + 1;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+}
